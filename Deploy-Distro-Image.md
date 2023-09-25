@@ -1,18 +1,18 @@
-ExpBridge provides automated scripts for building Ubuntu, Debian, Fedora and Suse images. These scripts would work for most versions, but sometime it might encounter several corner issues (e.g., source 404). We documented most corner isses in case you have found them.
+ExpBridge provides automated scripts for building Ubuntu, Debian, Fedora and Suse images. These scripts would work for most versions, but sometimes it might encounter several corner issues (e.g., source 404). We documented most corner isses in case you have found them.
 
-If anything went wrong, check the [manual install](Common-Issues) for further information.
+If anything goes wrong, check the [manual install](Common-Issues) for further information.
 
 ## Ubuntu
 
-1. **Download a appropriate Ubuntu ISO**
+1. **Download the appropriate Ubuntu ISO**
 
-To test the latest Ubuntu release, download the image at Ubuntu [offical site](https://ubuntu.com/download/server). If you want to test old Ubuntu releases, you will find most old releases at [here](https://old-releases.ubuntu.com/releases/).
+To test the latest Ubuntu release, download the image at Ubuntu [official site](https://ubuntu.com/download/server). If you want to test old Ubuntu releases, you will find most old releases at [here](https://old-releases.ubuntu.com/releases/).
 
-> Using sever version instead of desktop version for a better headless access experience.
+> Using the server version instead of the desktop version for a better headless access experience.
 
 2. **Install kernel in the qemu image**
 
->If you plan to build the image on a headless machine, please make sure your terminal support X11 forwarding.
+>If you plan to build the image on a headless machine, please make sure your terminal supports X11 forwarding.
 ```
 qemu-img create -f qcow2 ubuntu-22.04.img 70G
 
@@ -53,12 +53,41 @@ Then, go back to ExpBridge directory, build the image by following command
 ```
 python3 expbridge image \
     --distro ubuntu \
-    --image /data2/xzou017/vendors/ubuntu/kernel-test-for-ndss/ubuntu-snapshot.img \
-    --build-dir /data2/xzou017/vendors/ubuntu/kernel-test-for-ndss/ \
+    --image vendors/ubuntu/kernel-test-for-ndss/ubuntu-snapshot.img \
+    --build-dir /vendors/ubuntu/kernel-test-for-ndss/ \
     --ssh-port 3777 --ssh-key ~/.ssh/expbridge --ssh-user root \
     --enable-kasan --enable-fault-injection --enable-debug-feature \
     --cpu 32 --mem 16G \
     --get 4ea144ffa6fea2fadcea50b53f41f041a38b1e1a
 ```
 
+## Debian
+
+1. **Download the appropriate Debian ISO**
+
+The latest Debian ISO can be found at https://www.debian.org/
+
+For older releases, you can find info at https://www.debian.org/releases/
+
+2. **Install kernel in the qemu image**
+
+This step is the same as Ubuntu, refer to previous notes for detailed instructions.
+
+3. **Prepare testing kernel**
+
+Instead of maintaining a universal kernel source repo, debian relies on a tool call `dget` to distribute its source code.
+
+This [snapshot](https://snapshot.debian.org/package/linux/) archived all past debian kernel versions and their corresponding `.dsc` file. You will need a `.dsc` file for the script to specify the kernel version.
+
+For exmaple, `http://snapshot.debian.org/archive/debian/20190620T031045Z/pool/main/l/linux/linux_4.19.37-5.dsc` links to Linux kernel 4.19.37, if you want to compile such kernel, use the following command
+
+```
+python3 syzbridge image --distro debian \
+    --build-dir /vendor/debian/kernel-buster-10.0_Jul_6_2019 \
+    --image /vendor/debian/kernel-buster-10.0_Jul_6_2019/debian-snapshot.img \
+    --enable-kasan --enable-fault-injection --enable-debug-feature \
+    --ssh-port 3777 --ssh-user root --ssh-key ~/.ssh/expbridge \
+    --get http://snapshot.debian.org/archive/debian/20190620T031045Z/pool/main/l/linux/linux_4.19.37-5.dsc \
+    --mem 16G --cpu 32
+```
 
