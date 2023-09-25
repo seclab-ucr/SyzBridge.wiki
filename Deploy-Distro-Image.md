@@ -1,0 +1,64 @@
+ExpBridge provides automated scripts for building Ubuntu, Debian, Fedora and Suse images. These scripts would work for most versions, but sometime it might encounter several corner issues (e.g., source 404). We documented most corner isses in case you have found them.
+
+If anything went wrong, check the [manual install]() for further information.
+
+## Ubuntu
+
+1. **Download a appropriate Ubuntu ISO**
+
+To test the latest Ubuntu release, download the image at Ubuntu [offical site](https://ubuntu.com/download/server). If you want to test old Ubuntu releases, you will find most old releases at [here](https://old-releases.ubuntu.com/releases/).
+
+> Using sever version instead of desktop version for a better headless access experience.
+
+2. **Install kernel in the qemu image**
+
+>If you plan to build the image on a headless machine, please make sure your terminal support X11 forwarding.
+```
+qemu-img create -f qcow2 ubuntu-22.04.img 70G
+
+qemu-system-x86_64 -hda ubuntu-22.04.img -boot d -cdrom ubuntu-22.04-server.iso -m 4G -enable-kvm
+```
+
+Follow the instruction to install Ubuntu in the qemu image. Once finish, close the graphic window.
+
+Next, boot the kernel by running
+```
+qemu-system-x86_64 -m 8G -smp 4 \
+    -net nic,model=e1000 \
+    -net user,host=10.0.2.10,hostfwd=tcp::3777-:22 \
+    -no-reboot -enable-kvm -cpu host,migratable=off \
+    -drive file=./ubuntu-22.04.img
+```
+
+**Login in and setup your SSH key for both root and normal user**. These keys will be used by ExpBridge latter.
+
+3. **Prepare testing kernel**
+
+The stock kernel is not ideal for bug hunting. `KASAN` and most other debug features are disabled in stock kernel. Thus, we need to prepare a special kernel for bug hunting purpose. Luckily, ExpBridge provides unsupervised scripts to build such kernels automatically.
+
+All you need to do is providing a *git commit*, which can be found at Ubuntu git repo: `https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/{code_name}`
+
+For Ubuntu 22.04, the git repo locates at https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/jammy
+
+In this example, I'm using Ubuntu-5.15.0-60.66 (4ea144ffa6fea2fadcea50b53f41f041a38b1e1a) as the target testing kernel.
+
+First of all, create a snapshot image from the main Ubuntu image, in case you need to build multiple versions from a single distro.
+```
+mkdir kernel-test-22.04
+cd kernel-test-22.04
+qemu-img create -f qcow2 -b ../ubuntu-22.04.img ./ubuntu-snapshot.img
+```
+
+Then, go back to ExpBridge directory, build the image by following command
+```
+python3 expbridge image \
+    --distro ubuntu \
+    --image /data2/xzou017/vendors/ubuntu/kernel-test-for-ndss/ubuntu-snapshot.img \
+    --build-dir /data2/xzou017/vendors/ubuntu/kernel-test-for-ndss/ \
+    --ssh-port 3777 --ssh-key ~/.ssh/expbridge --ssh-user root \
+    --enable-kasan --enable-fault-injection --enable-debug-feature \
+    --cpu 32 --mem 16G \
+    --get 4ea144ffa6fea2fadcea50b53f41f041a38b1e1a
+```
+
+
