@@ -1,6 +1,6 @@
 ExpBridge provides automated scripts for building Ubuntu, Debian, Fedora and Suse images. These scripts would work for most versions, but sometime it might encounter several corner issues (e.g., source 404). We documented most corner isses in case you have found them.
 
-If anything went wrong, check the [manual install]() for further information.
+If anything went wrong, check the [manual install](Common-Issues) for further information.
 
 ## Ubuntu
 
