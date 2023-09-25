@@ -1,29 +1,15 @@
 # Quick Guideline
 ### [Install Instructions](Install-Instruction)	 
 
- [Examples](Examples)	
+ [Warmup](Install-Instruction#warm-up)	
 
- [Features](Features)	
+ [Install required packages and compile essential tools](Install-Instruction#install-required-packages-and-compile-essential-tools)	
 
-# Test Design	
- [Interfaces](Interfaces)
+# [Deploy Distro Image](Deploy-Distro-Image)	
+ [Ubuntu](Deploy-Distro-Image#ubuntu)
 
- [XML specification](XML-specification)	
+ [Debian]()	
 
- [Test_create tool](Test_create-tool)	
+ [Fedora]()
 
-# Running a test	
- [Local test](Local-test)	
-
- [Remote test](Remote-test)	
-
- [Pooling tests](Pooling-tests)	
-
- [Sample rate](Sample-rate)	
-
-# Other	
- [Analysis and diagnostics](Analysis-and-diagnostics)	
-
- [Troubleshooting](Troubleshooting)
-
-  
+ [Suse]()	
