@@ -3,7 +3,7 @@
 
  [Warmup](Install-Instruction#warm-up)	
 
- [Install required packages and compile essential tools](Install-Instruction#install-required-packages-and-compile-essential-tools)	
+ [Install required packages](Install-Instruction#install-required-packages-and-compile-essential-tools)	
 
 # [Deploy Distro Image](Deploy-Distro-Image)	
  [Ubuntu](Deploy-Distro-Image#ubuntu)
