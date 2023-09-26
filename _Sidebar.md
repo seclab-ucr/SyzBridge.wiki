@@ -12,4 +12,6 @@
 
  [Fedora]()
 
- [Suse]()	
+ [Suse]()
+
+# [Plugins](Plugins)
