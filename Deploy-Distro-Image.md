@@ -82,12 +82,46 @@ This [snapshot](https://snapshot.debian.org/package/linux/) archived all past de
 For exmaple, `http://snapshot.debian.org/archive/debian/20190620T031045Z/pool/main/l/linux/linux_4.19.37-5.dsc` links to Linux kernel 4.19.37, if you want to compile such kernel, use the following command
 
 ```
-python3 syzbridge image --distro debian \
+python3 expbridge image --distro debian \
     --build-dir /vendor/debian/kernel-buster-10.0_Jul_6_2019 \
     --image /vendor/debian/kernel-buster-10.0_Jul_6_2019/debian-snapshot.img \
     --enable-kasan --enable-fault-injection --enable-debug-feature \
     --ssh-port 3777 --ssh-user root --ssh-key ~/.ssh/expbridge \
     --get http://snapshot.debian.org/archive/debian/20190620T031045Z/pool/main/l/linux/linux_4.19.37-5.dsc \
     --mem 16G --cpu 32
+```
+
+
+## Fedora
+
+1. **Download the appropriate Debian ISO**
+
+The latest Fedora ISO can be found at https://fedoraproject.org/
+
+For older releases, you can find info at [here](https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/)
+
+2. **Install kernel in the qemu image**
+
+This step is the same as Ubuntu, refer to previous notes for detailed instructions.
+
+Fedora uses `xfs` filesystem. To resize the logical volume, use `xfs_growfs` instead of `resize2fs` 
+
+3. **Prepare testing kernel**
+
+Fedora git repo can be found at https://src.fedoraproject.org/rpms/kernel
+
+A convinent way to find the commit of a specific kernel version is searching through the git log.
+```
+git log --oneline | grep "Linux v4\.11"
+```
+
+Once you have the commit, pass it to the script
+```
+python3 expbridge image --distro fedora \
+    --build-dir /vendor/fedora/kernel-30-May_7_2019 \
+    --image /vendor/fedora/kernel-30-May_7_2019/fedora-snapshot.img \
+    --ssh-port 3777 --ssh-key ~/.ssh/syzmorph --ssh-user root \
+    --enable-debug-feature --enable-kasan --enable-fault-injection \
+    --cpu 40 --mem 32G --get a0e7ac16902bd76bf39b44561af559aed2b475ed
 ```
 
