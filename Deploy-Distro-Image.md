@@ -2,7 +2,7 @@ ExpBridge provides automated scripts for building Ubuntu, Debian, Fedora and Sus
 
 If anything goes wrong, check the [manual install](Common-Issues) for further information.
 
-## Ubuntu
+# Ubuntu
 
 1. **Download the appropriate Ubuntu ISO**
 
@@ -61,7 +61,7 @@ python3 expbridge image \
     --get 4ea144ffa6fea2fadcea50b53f41f041a38b1e1a
 ```
 
-## Debian
+# Debian
 
 1. **Download the appropriate Debian ISO**
 
@@ -92,7 +92,7 @@ python3 expbridge image --distro debian \
 ```
 
 
-## Fedora
+# Fedora
 
 1. **Download the appropriate Debian ISO**
 
