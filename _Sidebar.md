@@ -25,3 +25,6 @@
  [ExpBridge Commands](Run-ExpBridge#expbridge-commands)
 
 ## [Architecture](Architecture)
+ [Architecture](Architecture#architecture)
+ 
+ [Workzone Structure](Architecture#workzone-structure)
