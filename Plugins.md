@@ -176,3 +176,6 @@ class Template(AnalysisModule):
     `run_qemu()` boots up the QEMU and invoke the callback function `func`. `*args` is the arguments of `func`
 
 
+## VM
+
+ ### `class VM(linux, kernel, port, image, hash_tag, key, vmlinux=None, tag='', arch='amd64', work_path='/tmp/', mem="4G", cpu="2", gdb_port=-1, mon_port=-1, timeout=None, debug=False, logger=None, log_name='vm.log', log_suffix="", snapshot=True)`
