@@ -1,4 +1,4 @@
-# [Quick Guideline](Home)
+# [Guideline](Home)
 ## [Install Instructions](Install-Instruction)	 
 
  [Warmup](Install-Instruction#warm-up)	
