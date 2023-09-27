@@ -141,6 +141,38 @@ class Template(AnalysisModule):
 - #### `debug_msg(self, msg)`
     `debug_msg` logs a debug message
 
+## Reproducer
 
+ ### `class Reproducer()`
+
+- #### `ssh_port`
+    `ssh_port` specifies the ssh port of the reproducer VM
+
+- #### `mon_port`
+    `mon_port` specifies the qemu monitor port of the reproducer VM
+
+- #### `gdb_port`
+    `gdb_port` specifies the gdb port of the reproducer VM
+
+- #### `prepare(self)`
+    `prepare()` creates an image snapshot of the testing distro.
+
+- #### `create_snapshot(self, src, img_dir, image_name, target_format="qcow2")`
+    `create_snapshot()` creates an image snapshot of the testing distro. `src` specifies the testing distro image. `img_dir` is the path of the directory that keep the snapshot image. `image_name` indicates the snapshot image name. `target_format` indicates the format of the snapshot image. It needs to be set to `raw` when creating snapshot of bullseye and android image.
+
+- #### `save_crash_log(self, log_msg, name)`
+    `save_crash_log()` save the content of `log_msg` to `{self.path_case}/crash_log-{name}`
+
+- #### `need_repro(self)`
+    `need_repro()` checks whether a case need to reproduce on the testing distro. A case will not reproduce when ExpBridge decides this bug doesn't affect the testing distro or the patch already exist in the testing distro kernel.
+
+- #### `reproduce(self, func, func_args, work_dir, timeout, vm_tag="reproducer", root=True, attempt=3, **kwargs)`
+    `reproduce()` is the main function for bug reproducing. It invokes `launch_qemu()` to boot up the kernel and wait for the callback function `func` to execute. `func_args` pass the arguments to `func`. `work_dir` specifies the folder that store the QEMU log and launch script. `timeout` indicates the maximum time for running the QEMU. `vm_tag` is used as a identifier for QEMU log. PoC will run as root user if `root` is `True`.  `attempt` indicates how many times that ExpBridge tries to reproduce the bug if it fails. `**kwargs` contains arguments for `VM` class, they can be specified as well.
+
+- #### `launch_qemu(self, c_hash=0, log_suffix="", log_name=None, timeout=None, enable_gdb=False, enable_qemu_mon=False, gdb_port=None, mon_port=None, ssh_port=None, **kwargs)`
+    `launch_qemu()` returns a VM class. `c_hash` represents that hash value of the bug, it usually comes with the bug from syzbot. `log_suffix` append to the log file for better identification. `log_name` specifies the name of the log file. `timeout` indicates the maximum time for running the QEMU. `enable_gdb` controls whether open the gdb port. `enable_qemu_mon` controls whether open the QEMU monitor port. `gdb_port` or `mon_port` will be ignored they are not enabled. `ssh_port` specifies the ssh port, it will be automatically set an unused port if it's not specified. `**kwargs` contains arguments for `VM` class, they can be specified as well.
+
+- #### `run_qemu(self, qemu, func, *args)`
+    `run_qemu()` boots up the QEMU and invoke the callback function `func`. `*args` is the arguments of `func`
 
 
