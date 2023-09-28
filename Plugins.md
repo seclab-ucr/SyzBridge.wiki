@@ -178,4 +178,34 @@ class Template(AnalysisModule):
 
 ## VM
 
- ### `class VM(linux, kernel, port, image, hash_tag, key, vmlinux=None, tag='', arch='amd64', work_path='/tmp/', mem="4G", cpu="2", gdb_port=-1, mon_port=-1, timeout=None, debug=False, logger=None, log_name='vm.log', log_suffix="", snapshot=True)`
+ ### `class VM()`
+
+ - #### `__init__(self, linux :str, kernel :Vendor(), port, image, hash_tag, key, vmlinux=None, tag='', arch='amd64', work_path='/tmp/', mem="4G", cpu="2", gdb_port=-1, mon_port=-1, timeout=None, debug=False, logger=None, log_name='vm.log', log_suffix="", snapshot=True)`
+    `linux` is the path to the upstream Linux directory. (Only for upstream) `kernel` is the `Vendor()` class initiated from ExpBridge config. `port` indicates the ssh port. `image` is the path of the kernel image. `hash_tag` indicates the case hahs from syzbot. `key` is the path of the ssh key. `vmlinux` is the path of vmlinux (Only for upstream). `tag` is used for better identification. `arch` indicates the architecture of the kernel. `work_path` stores logs and launch scripts of QEMU. `mem` indicates the how many memory is used by the VM. `cpu` indicates how many cpu cores are used by the VM. `gdb_port` indicates the gdb port. `mon_port` indicates the QEMU monitor port. `timeout` is maximum running time of the QEMU. `debug` enables the debug mode. `logger` specifies the logger instance. `log_name` indicates the name of the log file. `log_suffix` add additional suffix to the log file name. `snapshot` indicates whether using snapshot for booting the image.
+
+- ### `reset(self)`
+    `reset()` resets QEMU instance by empty multiple `VM()` flag, including `qemu_ready`, `kill_qemu`, `trigger_crash`, and *etc*.
+
+- ### `run(self, alternative_func=None, alternative_func_output=None, args=())`
+    `run()` boots up the kernel in QEMU and prepares *monitor*, *logger*, and *timer* for the `VM()` instance. `alternative_func` specifies the callback function that will be called after booting up. `alternative_func_output` is a `Queue` that all the output writes to. `args` contains the arguments of the `alternative_func`.
+
+- ### `wait(self)`
+    `wait()` function waits until the `alternative_func` exits. It blocks the process.
+
+- ### `shutdown(self)`
+    `shutdown` runs the command `shutdown -h now` to shutdown the `VM()` instance.
+
+- ### `kill_vm(self)`
+    `kill_vm` force the the `VM()` instance exits by killing all the related processes.
+
+- ### `upload(self, user, src: list, dst, wait: bool)`
+    `upload` relies on *scp* to tansfer file to QEMU. `user` indicates the *scp* user. `src` is a list of files on the local machine that are ready to upload. `dst` is the path in the virtual machine. `wait` determines whether block the process.
+
+- ### `download(self, user, src: list, dst, wait: bool)`
+    `download` uses *scp* to transfer file from the QEMU to local machine. `user` indicates the *scp* user. `src` is a list of files on the virtual machine that are ready to upload. `dst` is the path in the local machine. `wait` determines whether block the process.
+
+- ### `command(self, cmds, user, wait: bool, timeout=None)`
+    `command` uses *ssh* to execute command in the virtual machine. `cmds` is the command. `user` indicates the *ssh* user. `wait` determines whether block the process. `timeout` indicates the timeout for the *ssh*.
+
+- ### `is_qemu_ready(self)`
+    `is_qemu_ready()` determines the status of the QEMU by checking the *ssh* connect.
