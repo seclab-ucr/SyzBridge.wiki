@@ -24,6 +24,8 @@
  
  [ExpBridge Commands](Run-ExpBridge#expbridge-commands)
 
+## [Inspect Results](Inspect-Results)
+
 ## [Architecture](Architecture)
  [Architecture](Architecture#architecture)
  
