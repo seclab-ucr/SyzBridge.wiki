@@ -2,6 +2,16 @@ ExpBridge provides a comprehensive interface for reproducing upstream kernel bug
 
 In fact, all the current functionalities of ExpBridge (reproducing bugs on downstream, extracting kernel trace, automatically tuning the original PoCs, etc.) were implemented as one or more plugins. Plugins can share data with each other and collaborate with other plugins. ExpBridge also provides rich API for common functionalities, such as launching VM, detecting kernel crashes, etc.
 
+- **[RawBugReproduce](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/raw_bug_reproduce)**: `RawBugReproduce` takes upstream PoC to downstream. Without any adaptation, `RawBugReproduce` runs the PoC on the downstream distro and monitors any kernel crashes.
+
+- **[SyzFeatureMinimize](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/syz_feature_minimize): `SyzFeatureMinimize` minimizes the features that are required by the testcase. Those features normally control how does PoC work, for example, *repeat*, *sandbox*. Minimizing the features provides the maximum capability to accommodate different downstream distro environments. 
+
+- **[TraceAnalysis](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/trace_analysis): `TraceAnalysis` extract PoC execution traces from upstream and downstream distro. Those traces later feed to `ModulesAnalysis` for further analysis.
+
+- **[ModulesAnalysis](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/modules_analysis): `ModulesAnalysis` takes the kernel traces from `TraceAnalysis`, and compare the upstream trace with the downstream traces. The differences in their traces reflect the potential missing modules.
+
+- **[BugReproduce](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/bug_reproduce)**: `BugReproduce` takes the results from previous plugins, and make adaptations to the upstream PoC and test it on downstream distros.
+
 # Workflow
 
 A blank plugin the following entries: 
