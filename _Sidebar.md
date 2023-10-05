@@ -17,8 +17,6 @@
 ## [Plugins](Plugins)
  [Workflow](Plugins#workflow)
 
- [API Reference](Plugins#api-reference)
-
 ## [Run ExpBridge](Run-ExpBridge)
  [Quick Start](Run-ExpBridge#quick-start)
  
@@ -32,3 +30,5 @@
  [Workzone Structure](Architecture#workzone-structure)
 
 ## [Common Issues](Common-Issues)
+
+## [API Reference](Plugins#api-reference)
