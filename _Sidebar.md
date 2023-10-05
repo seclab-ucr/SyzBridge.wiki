@@ -17,6 +17,8 @@
 ## [Plugins](Plugins)
  [Workflow](Plugins#workflow)
 
+ [Write your own plugin](https://github.com/plummm/ExpBridge/wiki/Plugins#write-your-own-plugin)
+
 ## [Run ExpBridge](Run-ExpBridge)
  [Quick Start](Run-ExpBridge#quick-start)
  
