@@ -31,4 +31,4 @@
 
 ## [Common Issues](Common-Issues)
 
-## [API Reference](Plugins#api-reference)
+## [API Reference](API-Reference)
