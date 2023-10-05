@@ -199,3 +199,5 @@ In order to run the PoC, we upload the PoC source code into the VM, and compile 
         qemu.command(cmds="./poc", user="root", wait=True, timeout=self.repro_timeout)
         return
 ```
+
+The final plugin can be found at [here](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/bug_bisection)
