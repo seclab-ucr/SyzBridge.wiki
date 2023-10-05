@@ -10,3 +10,4 @@ ExpBridge is a research project that aims to adapt Linux upstream PoCs to downst
 5. [Inspect Results](Inspect-Results)
 6. [Architecture](Architecture)
 7. [Common Issues](Common-Issues)
+8. [API Reference](API-Reference)
