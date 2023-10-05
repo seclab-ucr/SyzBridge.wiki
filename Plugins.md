@@ -87,8 +87,6 @@ class Template(AnalysisModule):
 
 This is a tutorial for writing a bug bisection plugin. This plugin tests whether a bug is reproducible on a list of decreased kernel versions.  (e.g., v5.7, v5.6, v5.5 ...). If the bug fails to reproduce on a certain kernel version, it often indicates the buggy vulnerability was introduced later on. (e.g., if the bug reproduced on v5.7, v5.6, but failed on v5.5, it means the buggy commit appear between v5.5 to v5.6)
 
-## Create a plugin folder
-
 The plugin folder contains at least two files: `__init__.py` and `name_of_the_plugin.py`
 
 `__init__.py` contains a `DESCRIPTION`, `ENABLE`, and `AS_SERVICE`. 
