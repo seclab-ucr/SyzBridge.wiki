@@ -1,7 +1,7 @@
 # Install Instructions
 <a name="install_inst"></a>
 
-**Note**: ExpBridge was only tested on Ubuntu 18.04, but supposed to fit other version.
+**Note**: ExpBridge was only tested on Ubuntu 18.04 with Python 3.8, but it is supposed to work with other versions.
 
 ## Warm up
 
