@@ -21,7 +21,7 @@ qemu-system-x86_64 -hda ubuntu-22.04.img -boot d -cdrom ubuntu-22.04-server.iso 
 
 Follow the instruction to install Ubuntu in the qemu image. Once finish, close the graphic window.
 
-Next, boot the kernel by running
+Next, boot the kernel by running the following commands
 ```
 qemu-system-x86_64 -m 8G -smp 4 \
     -net nic,model=e1000 \
@@ -34,22 +34,22 @@ qemu-system-x86_64 -m 8G -smp 4 \
 
 3. **Prepare testing kernel**
 
-The stock kernel is not ideal for bug hunting. `KASAN` and most other debug features are disabled in stock kernel. Thus, we need to prepare a special kernel for bug hunting purpose. Luckily, ExpBridge provides unsupervised scripts to build such kernels automatically.
+The stock kernel is not ideal for bug hunting. `KASAN` and most other debug features are disabled. Thus, we need to prepare a special kernel for bug hunting purposes. Luckily, ExpBridge provides unsupervised scripts to build the kernels automatically.
 
 All you need to do is providing a *git commit*, which can be found at Ubuntu git repo: `https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/{code_name}`
 
-For Ubuntu 22.04, the git repo locates at https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/jammy
+For Ubuntu 22.04, the git repo is located at https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/jammy
 
 In this example, I'm using Ubuntu-5.15.0-60.66 (4ea144ffa6fea2fadcea50b53f41f041a38b1e1a) as the target testing kernel.
 
-First of all, create a snapshot image from the main Ubuntu image, in case you need to build multiple versions from a single distro.
+First, create a snapshot image from the main Ubuntu image, in case you need to build multiple versions from a single distro.
 ```
 mkdir kernel-test-22.04
 cd kernel-test-22.04
 qemu-img create -f qcow2 -b ../ubuntu-22.04.img ./ubuntu-snapshot.img
 ```
 
-Then, go back to ExpBridge directory, build the image by following command
+Then, go back to ExpBridge directory, build the image by the following commands
 ```
 python3 expbridge image \
     --distro ubuntu \
@@ -77,9 +77,9 @@ This step is the same as Ubuntu, refer to previous notes for detailed instructio
 
 Instead of maintaining a universal kernel source repo, debian relies on a tool call `dget` to distribute its source code.
 
-This [snapshot](https://snapshot.debian.org/package/linux/) archived all past debian kernel versions and their corresponding `.dsc` file. You will need a `.dsc` file for the script to specify the kernel version.
+This [snapshot](https://snapshot.debian.org/package/linux/) archived all past debian kernel versions and their corresponding `.dsc` file. You will need a `.dsc` file to specify the kernel version.
 
-For exmaple, `http://snapshot.debian.org/archive/debian/20190620T031045Z/pool/main/l/linux/linux_4.19.37-5.dsc` links to Linux kernel 4.19.37, if you want to compile such kernel, use the following command
+For example, `http://snapshot.debian.org/archive/debian/20190620T031045Z/pool/main/l/linux/linux_4.19.37-5.dsc` links to Linux kernel 4.19.37, if you want to compile such kernel, use the following command
 
 ```
 python3 expbridge image --distro debian \
@@ -110,7 +110,7 @@ Fedora uses `xfs` filesystem. To resize the logical volume, use `xfs_growfs` ins
 
 Fedora git repo can be found at https://src.fedoraproject.org/rpms/kernel
 
-A convinent way to find the commit of a specific kernel version is searching through the git log.
+A convenient way to find the commit of a specific kernel version is by searching through the git log.
 ```
 git log --oneline | grep "Linux v4\.11"
 ```
@@ -120,7 +120,7 @@ Once you have the commit, pass it to the script
 python3 expbridge image --distro fedora \
     --build-dir /vendor/fedora/kernel-30-May_7_2019 \
     --image /vendor/fedora/kernel-30-May_7_2019/fedora-snapshot.img \
-    --ssh-port 3777 --ssh-key ~/.ssh/syzmorph --ssh-user root \
+    --ssh-port 3777 --ssh-key ~/.ssh/expbridge --ssh-user root \
     --enable-debug-feature --enable-kasan --enable-fault-injection \
     --cpu 40 --mem 32G --get a0e7ac16902bd76bf39b44561af559aed2b475ed
 ```
