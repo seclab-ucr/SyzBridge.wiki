@@ -1,6 +1,6 @@
 # ExpBridge
 
-ExpBridge is a research project that aims to adapt Linux upstream PoCs to downstream distributions.
+ExpBridge is a research project that adapts Linux upstream PoCs to downstream distributions.
 
 
 1. [Install Instructions](Install-Instruction)
