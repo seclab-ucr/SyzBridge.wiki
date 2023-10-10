@@ -2,8 +2,9 @@
 
 ## Prepare ExpBridge configuration file
 
-ExpBridge uses a config file to enable/disable the features and add/delete testing kernel.
-Each value in `kernel` is a [Vendor()](API-Reference##Vendor) class. Refer to the [API reference](API-Reference##Vendor) to see all the keywords.
+ExpBridge utilizes a configuration file to enable/disable features and add/delete testing kernels. 
+Each value in `kernel` is an instance of the [Vendor()](API-Reference#Vendor) class. For a comprehensive list of keywords, please refer to the [API reference](API-Reference#Vendor).
+Each value in `plugin` indicates a separate plugin configuration. This can be customized by different plugins.
 We prepare a template [config](https://raw.githubusercontent.com/plummm/ExpBridge/master/tutorial/template.cfg?token=GHSAT0AAAAAACEMMWHPQ362OURT4O3Z3BG2ZIUWBUQ).
 
 ```
