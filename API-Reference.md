@@ -1,6 +1,10 @@
 # API Reference
 
-1. [AnalysisModule()](Plugin)
+1. [AnalysisModule()](API-Reference#Plugin)
+2. [Vendor()](API-Reference#Vendor)
+3. [Reproducer()](API-Reference#Reproducer)
+4. [VM()](API-Reference#VM)
+
 ## Plugin
 
  ### `class AnalysisModule()`
