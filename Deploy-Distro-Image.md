@@ -125,3 +125,72 @@ python3 expbridge image --distro fedora \
     --cpu 40 --mem 32G --get a0e7ac16902bd76bf39b44561af559aed2b475ed
 ```
 
+# Suse
+
+Unfortunately, we didn't build an automated script for compiling Suse image. 
+Here we give a detailed tutorial of how to correctly deploy the Suse image.
+
+1. **Download the appropriate Suse ISO**
+
+The latest Suse ISO can be found at https://www.suse.com/download/sles/
+
+2. **Install kernel in the qemu image**
+
+This step is the same as Ubuntu, refer to previous notes for detailed instructions.
+ 
+3. **Install essential packages**
+
+After the kernel is booted, we need to install the following packages.
+
+```
+zypper install openssh
+sudo systemctl enable sshd
+sudo systemctl start sshd
+sudo firewall-cmd --permanent --zone=public --add-port=22/tcp
+
+sudo zypper install rpm-build rpmdevtools libelf-devel hmaccalc pesign-obs-integration git bc flex bison openssl-devel ncurses-devel zlib-devel
+```
+
+4. **Clone the kernel source**
+
+```
+git clone https://github.com/openSUSE/kernel.git
+git clone https://github.com/openSUSE/kernel-source.git
+```
+
+5. **Print log to the console**
+
+Make the following changes to the `/etc/default/grub` file
+```
+GRUB_CMDLINE_LINUX_DEFAULT="maybe-ubiquity loglevel=6"
+GRUB_CMDLINE_LINUX="console=ttyS0 earlyprintk=serial"
+```
+
+And update the grub by `grub2-mkconfig -o /boot/grub2/grub.cfg`
+
+6. **Compile kernel**
+
+```
+cd kernel-source
+scripts/install-git-hooks
+scripts/sequence-patch.sh
+export LINUX_GIT=/root/kernel
+scripts/tar-up.sh
+rpmdev-setuptree
+cd ~
+mv kernel-source/* rpmbuild/SOURCES/
+
+#change CONFIG_MODULE_SIG_KEY to CONFIG_MODULE_SIG_KEY=""
+
+cd rpmbuild/SOURCES
+mv kernel-source/* ./
+rpmbuild -bb kernel-default.spec
+```
+
+7. **Finish up**
+
+```
+zypper install trace-cmd psmisc fakeroot libncurses5 gawk flex bison openssl libopenssl-devel dkms pciutils-devel libudev-devel libpci3 autoconf glibc-devel-32bit glibc-32bit gcc-32bit
+grubby2 --set-default /boot/path/to/vmlinux
+grub2-mkconfig -o /boot/grub2/grub.cfg
+```
