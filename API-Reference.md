@@ -66,6 +66,43 @@
 - #### `debug_msg(self, msg)`
     `debug_msg` logs a debug message
 
+## Vendor
+ ### `class Vendor()`
+- #### `repro`
+    `repro` is a `Reproducer()` class for each vendor kernel.
+- #### `root_user`
+    `root_user` specifies the root user.
+- #### `normal_user`
+    `normal_user` specifies the normal user.
+- #### `type`
+    `type` indicates three types: `distro`, `upstream`, and `android`.
+- #### `distro_image`
+    `distro_image` is an absolute path of the distro image.
+- #### `vmlinux`
+    `vmlinux` is an absolute path of the vmlinux.
+- #### `ssh_key`
+    `ssh_key` is an absolute path of ssh private key
+- #### `ssh_port`
+    `ssh_port` indicates the ssh port
+- #### `gdb_port`
+    `gdb_port` indicates the gdb port
+- #### `mon_port`
+    `mon_port` indicates the QEMU monitor port
+- #### `distro_src`
+    `distro_src` is an absolute path of the distro source code folder
+- #### `distro_code_name`
+    `distro_code_name` indicates the distro code name (e.g., Ubuntu has `focal`, `bionic`
+- #### `distro_version`
+    `distro_version` indicates the kernel version of the distro kernel
+- #### `effective_cycle_start`
+    `effective_cycle_start` is the date that the vendor kernel releases
+- #### `effective_cycle_end`
+    `effective_cycle_end` is the date that the vendor kernel ends the support
+- #### `include`
+    `include` is a list of keywords, and ExpBridge only captures the crash that contains one of those keywords
+- #### `exclude`
+    `exclude` is a list of  keywords, and ExpBridge discards the crash that contains one of those keywords
+
 ## Reproducer
 
  ### `class Reproducer()`
