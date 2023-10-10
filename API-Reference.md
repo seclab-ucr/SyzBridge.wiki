@@ -1,6 +1,6 @@
 # API Reference
 
-1. [AnalysisModule()](class AnalysisModule())
+1. [AnalysisModule()](Plugin)
 ## Plugin
 
  ### `class AnalysisModule()`
