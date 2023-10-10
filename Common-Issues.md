@@ -8,6 +8,7 @@ X11 tutorial for [Windows](https://superuser.com/questions/119792/how-to-use-x11
 
 This issue can also occur if your terminal does not support X11 forwarding.
 
+
 ## Upstream Linux Compilation
 1. Corrupted Linux kernel source folder
 
