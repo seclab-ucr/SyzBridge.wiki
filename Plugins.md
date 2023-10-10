@@ -1,16 +1,16 @@
-ExpBridge provides a comprehensive interface for reproducing upstream kernel bugs. It can easily integrate with existing bug assessment tools, as a form of a standalone plugin of ExpBridge.
+ExpBridge provides a comprehensive interface for reproducing upstream kernel bugs. It can easily integrate with existing bug assessment tools as standalone plugins of ExpBridge.
 
-In fact, all the current functionalities of ExpBridge (reproducing bugs on downstream, extracting kernel trace, automatically tuning the original PoCs, etc.) were implemented as one or more plugins. Plugins can share data with each other and collaborate with other plugins. ExpBridge also provides rich API for common functionalities, such as launching VM, detecting kernel crashes, etc.
+In fact, all the current functionalities of ExpBridge (reproducing bugs on downstream, extracting kernel trace, automatically tuning the original PoCs, etc.) were implemented as one or more plugins. These plugins can share data with each other and collaborate with others. ExpBridge also provides rich APIs for common functionalities, such as launching VMs and detecting kernel crashes, among others.
 
-- **[RawBugReproduce](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/raw_bug_reproduce)**: `RawBugReproduce` takes upstream PoC to downstream. Without any adaptation, `RawBugReproduce` runs the PoC on the downstream distro and monitors any kernel crashes.
+- **[RawBugReproduce](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/raw_bug_reproduce)**: `RawBugReproduce` runs upstream PoC on downstream, without any adaptation, and monitors kernel crashes if any appears.
 
-- **[SyzFeatureMinimize](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/syz_feature_minimize)**: `SyzFeatureMinimize` minimizes the features that are required by the testcase. Those features normally control how does PoC work, for example, *repeat*, *sandbox*. Minimizing the features provides the maximum capability to accommodate different downstream distro environments. 
+- **[SyzFeatureMinimize](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/syz_feature_minimize)**: `SyzFeatureMinimize` minimizes the testcase features. Those features normally control how PoC works, for example, *repeat*, *sandbox*. Minimizing those features provides the maximum capability to accommodate different downstream distro environments. 
 
-- **[TraceAnalysis](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/trace_analysis)**: `TraceAnalysis` extract PoC execution traces from upstream and downstream distro. Those traces later feed to `ModulesAnalysis` for further analysis.
+- **[TraceAnalysis](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/trace_analysis)**: `TraceAnalysis` extracts PoC execution traces from upstream and downstream distro. Those traces are later fed to `ModulesAnalysis` for further analysis.
 
-- **[ModulesAnalysis](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/modules_analysis)**: `ModulesAnalysis` takes the kernel traces from `TraceAnalysis`, and compare the upstream trace with the downstream traces. The differences in their traces reflect the potential missing modules.
+- **[ModulesAnalysis](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/modules_analysis)**: `ModulesAnalysis` takes the kernel traces from `TraceAnalysis`, and compares the upstream trace with the downstream traces. The differences in the two traces reflect the potential missing modules.
 
-- **[BugReproduce](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/bug_reproduce)**: `BugReproduce` takes the results from previous plugins, and make adaptations to the upstream PoC and test it on downstream distros.
+- **[BugReproduce](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/bug_reproduce)**: `BugReproduce` takes the results from previous plugins, and makes adaptations to the upstream PoC and then tests it on downstream.
 
 # Workflow
 
@@ -18,7 +18,7 @@ A blank plugin the following entries:
 
 - `prepare()` is a common entry to prepare a plugin. It has no arguments, users are able to pass customized arguments through ExpBridge [configuration]() file. `prepare()` function can pass arguments to `prepare_on_demand()` if necessary.
 
-- `prepare_on_demand()` is used to setup variables and conditions. It's also handy when you are testing a plugin by passing the arguments directly to the plugin without a config file.
+- `prepare_on_demand()` is used to set up variables and conditions. It's also handy when you are testing a plugin by passing the arguments directly to the plugin without a config file.
 
 - `success()` can only be called once for each case. It makes the current case move to the `succeed` category.
 
@@ -85,12 +85,12 @@ class Template(AnalysisModule):
 
 # Write your own plugin
 
-This is a tutorial for writing a bug bisection plugin. This plugin tests whether a bug is reproducible on a list of decreased kernel versions.  (e.g., v5.7, v5.6, v5.5 ...). If the bug fails to reproduce on a certain kernel version, it often indicates the buggy vulnerability was introduced later on. (e.g., if the bug reproduced on v5.7, v5.6, but failed on v5.5, it means the buggy commit appear between v5.5 to v5.6)
+This is a tutorial for writing a bug bisection plugin. This plugin tests whether a bug is reproducible on a list of decreasing kernel versions (e.g., v5.7, v5.6, v5.5...). If the bug fails to reproduce on a certain kernel version, it often indicates that the vulnerable code was introduced later (e.g., if the bug reproduced on v5.7 and v5.6 but failed on v5.5, it means the buggy commit appeared between v5.5 and v5.6).
 
 The plugin folder contains at least two files: `__init__.py` and `name_of_the_plugin.py`
 
 `__init__.py` contains a `DESCRIPTION`, `ENABLE`, and `AS_SERVICE`. 
-`DESCRIPTION` is the description of the plugin that shows in the help information of Expbridge. `ENABLE` decides whether the plugin is enabled. It doesn't automatically apply the plugin to the workflow, users have to pass the argument `--name-of-the-plugin` to actually use the plugin. See more details in [Run-ExpBridge](Run-ExpBridge). `AS_SERVICE` determines whether to treat the plugin as a service. A service plugin can't be invoked through command line, it's often used by other plugins as a library. For example, [SyzkallerInterface](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/syzkaller_interface) plugin provides `SyzkallerInterface` class to other plugins.
+`DESCRIPTION` is the plugin description displayed in the help information of ExpBridge. `ENABLE` determines whether the plugin is enabled. Enabling it doesn't automatically apply the plugin to the workflow; users must pass the argument `--name-of-the-plugin` to use the plugin. For more details, refer to [Run-ExpBridge](Run-ExpBridge). `AS_SERVICE` determines whether to treat the plugin as a service. A service plugin can't be invoked through the command line and is often used by other plugins as a library. For example, [SyzkallerInterface](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/syzkaller_interface) plugin provides `SyzkallerInterface` class for use by other plugins.
 
 ```
 # __init__.py
@@ -134,8 +134,9 @@ In the configuration file, the plugin config is defined as follows:
 }
 ```
 
-Next, we write the main entrance - `run()` function.
-First step, we decide whether the PoC is 32bit or 64bit. And then, we iterate the kernel `version` from the `kernel_version` list. For each kernel version, we call `build_upstream_kernel` to compile the Linux kernel, and `test_poc`.
+Next, we write the main entry function, `run()`.
+
+The first step is to determine whether the PoC is 32-bit or 64-bit. Then, we iterate through the kernel version from the `kernel_version` list. For each kernel version, we call `build_upstream_kernel` to compile the Linux kernel and then reproduce the bug in `test_poc`.
 
 ```
     def run(self):
@@ -154,7 +155,7 @@ First step, we decide whether the PoC is 32bit or 64bit. And then, we iterate th
         return True
 ```
 
-Compiling the Linux kernel is easy. ExpBridge provides an API `build_mainline_kernel` for building Linux kernel. We pass the specific kernel version to the `commit` argument, and keep the original kernel configuration by setting `keep_ori_config` to `True`. For other arguments of `build_mainline_kernel`, please refer to the [API Reference](API-Reference)
+Compiling the Linux kernel is straightforward. ExpBridge provides an API called `build_mainline_kernel` for building the Linux kernel. We specify the desired kernel version in the `commit` argument while preserving the original kernel configuration by setting `keep_ori_config` to `True`. For more information about the other arguments of `build_mainline_kernel`, please refer to the [API Reference](API-Reference)
 ```
     def build_upstream_kernel(self, kernel_version):
         if self._check_stamp("BUILD_KERNEL"):
@@ -165,11 +166,13 @@ Compiling the Linux kernel is easy. ExpBridge provides an API `build_mainline_ke
         return ret
 ```
 
-We want to run the PoC on an upstream kernel in a virtual machine and monitor the kernel crash if it appears. Luckily, ExpBridge took care of most of the steps. 
-We first get the kernel from `Config().get_kernel_by_name()`. `self.kernel` is obtained from self.case['kernel'], which eventually comes from Syzbot. `Config().get_kernel_by_name()` return a `Vendor()` class. The `Vendor()` class contains a `Reproducer()` class that makes bug reproducing super easy.
+We want to run the PoC on an upstream kernel in a virtual machine and monitor for kernel crashes if they occur. Fortunately, ExpBridge takes care of most of these steps.
 
-The `reproduce()` function needs several arguments, `func` is the callback function that the VM will eventually invoke after it boots up. By using this callback function, you can decide what to do after VM is ready, how to reproduce the bug, or perform some preparation if needed. `func_args` pass the callback function arguments to the callback function. `vm_tag` isn't mandatory but it helps with the identification. `timeout` specifies the maximum running time of the VM. The VM will be killed when the time is out. `attempt` indicates the number of rounds of reproducing needed. If `root` is true, it indicates reproducing the PoC as the root user. `work_dir` is the work directory that saves the reproducing log, and VM log. `c_hash` should be the bug hash value, it's used in multiple places, such as log file name. 
-The return values of `reproduce()` are crash context, triggerability status, and extra output if there are any. 
+First, we obtain the kernel from `Config().get_kernel_by_name()`. The `self.kernel` variable is derived from `self.case['kernel']`, which ultimately originates from Syzbot. `Config().get_kernel_by_name()` returns a `Vendor()` class. This `Vendor()` class contains a `Reproducer()` class that simplifies bug reproduction.
+
+The `reproduce()` function requires several arguments. `func` is the callback function that the virtual machine will eventually invoke after it boots up. By using this callback function, you can determine what to do once the VM is ready, how to reproduce the bug, or perform any necessary preparations. `func_args` passes the callback function arguments to the callback function. `vm_tag` isn't mandatory, but it helps with identification. `timeout` specifies the maximum running time for the VM, which will be terminated if the time limit is reached. `attempt` indicates the number of rounds of reproduction needed. If `root` is set to true, it signifies reproducing the PoC as the root user. `work_dir` is the working directory where the reproducing log and VM log are saved. `c_hash` should be the bug hash value and is used in multiple places, such as in the log file name.
+
+The return values of `reproduce()` include the crash context, triggerability status, and any extra output, if available.
 ```
     def test_poc(self, i386, version):
         upstream = self.cfg.get_kernel_by_name(self.kernel)
@@ -183,9 +186,9 @@ The return values of `reproduce()` are crash context, triggerability status, and
         return triggered
 ```
 
-The last missing puzzle is the callback function `_capture_crash()`. The callback function of `reproduce()` has two mandatory arguments `qemu`, which is a `VM()` class object. It gives user the capability to operate the VM, such as uploading/downloading file to/from the VM. The second argument `root` indicates whether reproducing the PoC by the root user. The following arguments are customized arguments, here we only pass the `i386` to the callback function.
+The final missing piece is the callback function `_capture_crash()`. The callback function for `reproduce()` has two mandatory arguments: `qemu`, which is an object of the `VM()` class, granting the user the capability to operate the VM (e.g., uploading/downloading files to/from the VM), and the second argument `root`, which indicates whether the PoC is being reproduced by the root user. The following arguments are customized; here, we only pass `i386` to the callback function.
 
-In order to run the PoC, we upload the PoC source code into the VM, and compile the source code to a Linux executable binary. And finally, we run the PoC program. Note that you don't need to worry about how to capture the kernel crash, ExpBridge did it for you. Normally, Expbridge will capture every kernel crash report, but you can also specify what crash you want to capture or exclude by setting the `include` and `exclude` in the configuration file. See more details [here](Run-ExpBridge#prepare-expbridge-configuration-file)
+To run the PoC, we upload the PoC source code into the VM, compile the source code into a Linux executable binary, and ultimately execute the PoC program. It's important to note that you don't need to worry about how to capture the kernel crash; ExpBridge takes care of this for you. Normally, ExpBridge captures every kernel crash report, but you can also specify which crashes to capture or exclude by setting the `include` and `exclude` options in the configuration file. See more details [here](Run-ExpBridge#prepare-expbridge-configuration-file)
 ```
     def _capture_crash(self, qemu: VM, root: bool, i386: bool):
         qemu.upload(user='root', src=["{}/poc.c".format(self.path_case_plugin)], dst="~/poc.c", wait=True)
