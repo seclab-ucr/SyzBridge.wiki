@@ -16,7 +16,7 @@ In fact, all the current functionalities of ExpBridge (reproducing bugs on downs
 
 A blank plugin the following entries: 
 
-- `prepare()` is a common entry to prepare a plugin. It has no arguments, users are able to pass customized arguments through ExpBridge [configuration]() file. `prepare()` function can pass arguments to `prepare_on_demand()` if necessary.
+- `prepare()` is a common entry to prepare a plugin. It has no arguments, users are able to pass customized arguments through ExpBridge [configuration](Run-ExpBridge#prepare-expbridge-configuration-file) file. `prepare()` function can pass arguments to `prepare_on_demand()` if necessary.
 
 - `prepare_on_demand()` is used to set up variables and conditions. It's also handy when you are testing a plugin by passing the arguments directly to the plugin without a config file.
 
