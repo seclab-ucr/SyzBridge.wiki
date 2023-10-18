@@ -2,15 +2,15 @@ ExpBridge provides a comprehensive interface for reproducing upstream kernel bug
 
 In fact, all the current functionalities of ExpBridge (reproducing bugs on downstream, extracting kernel trace, automatically tuning the original PoCs, etc.) were implemented as one or more plugins. These plugins can share data with each other and collaborate with others. ExpBridge also provides rich APIs for common functionalities, such as launching VMs and detecting kernel crashes, among others.
 
-- **[RawBugReproduce](expbridge/plugins/raw_bug_reproduce)**: `RawBugReproduce` runs upstream PoC on downstream, without any adaptation, and monitors kernel crashes if any appears.
+- **[RawBugReproduce](../tree/master/expbridge/plugins/raw_bug_reproduce)**: `RawBugReproduce` runs upstream PoC on downstream, without any adaptation, and monitors kernel crashes if any appears.
 
-- **[SyzFeatureMinimize](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/syz_feature_minimize)**: `SyzFeatureMinimize` minimizes the testcase features. Those features normally control how PoC works, for example, *repeat*, *sandbox*. Minimizing those features provides the maximum capability to accommodate different downstream distro environments. 
+- **[SyzFeatureMinimize](../tree/master/expbridge/plugins/syz_feature_minimize)**: `SyzFeatureMinimize` minimizes the testcase features. Those features normally control how PoC works, for example, *repeat*, *sandbox*. Minimizing those features provides the maximum capability to accommodate different downstream distro environments. 
 
-- **[TraceAnalysis](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/trace_analysis)**: `TraceAnalysis` extracts PoC execution traces from upstream and downstream distro. Those traces are later fed to `ModulesAnalysis` for further analysis.
+- **[TraceAnalysis](../tree/master/expbridge/plugins/trace_analysis)**: `TraceAnalysis` extracts PoC execution traces from upstream and downstream distro. Those traces are later fed to `ModulesAnalysis` for further analysis.
 
-- **[ModulesAnalysis](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/modules_analysis)**: `ModulesAnalysis` takes the kernel traces from `TraceAnalysis`, and compares the upstream trace with the downstream traces. The differences in the two traces reflect the potential missing modules.
+- **[ModulesAnalysis](../tree/master/expbridge/plugins/modules_analysis)**: `ModulesAnalysis` takes the kernel traces from `TraceAnalysis`, and compares the upstream trace with the downstream traces. The differences in the two traces reflect the potential missing modules.
 
-- **[BugReproduce](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/bug_reproduce)**: `BugReproduce` takes the results from previous plugins, and makes adaptations to the upstream PoC and then tests it on downstream.
+- **[BugReproduce](../tree/master/expbridge/plugins/bug_reproduce)**: `BugReproduce` takes the results from previous plugins, and makes adaptations to the upstream PoC and then tests it on downstream.
 
 # Workflow
 
@@ -81,7 +81,7 @@ class Template(AnalysisModule):
         super().cleanup()
 ```
 
-![](https://github.com/plummm/ExpBridge/blob/master/tutorial/plugini_workflow.png?raw=true)
+![](../blob/master/tutorial/plugini_workflow.png?raw=true)
 
 # Write your own plugin
 
@@ -90,7 +90,7 @@ This is a tutorial for writing a bug bisection plugin. This plugin tests whether
 The plugin folder contains at least two files: `__init__.py` and `name_of_the_plugin.py`
 
 `__init__.py` contains a `DESCRIPTION`, `ENABLE`, and `AS_SERVICE`. 
-`DESCRIPTION` is the plugin description displayed in the help information of ExpBridge. `ENABLE` determines whether the plugin is enabled. Enabling it doesn't automatically apply the plugin to the workflow; users must pass the argument `--name-of-the-plugin` to use the plugin. For more details, refer to [Run-ExpBridge](Run-ExpBridge). `AS_SERVICE` determines whether to treat the plugin as a service. A service plugin can't be invoked through the command line and is often used by other plugins as a library. For example, [SyzkallerInterface](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/syzkaller_interface) plugin provides `SyzkallerInterface` class for use by other plugins.
+`DESCRIPTION` is the plugin description displayed in the help information of ExpBridge. `ENABLE` determines whether the plugin is enabled. Enabling it doesn't automatically apply the plugin to the workflow; users must pass the argument `--name-of-the-plugin` to use the plugin. For more details, refer to [Run-ExpBridge](Run-ExpBridge). `AS_SERVICE` determines whether to treat the plugin as a service. A service plugin can't be invoked through the command line and is often used by other plugins as a library. For example, [SyzkallerInterface](../tree/master/expbridge/plugins/syzkaller_interface) plugin provides `SyzkallerInterface` class for use by other plugins.
 
 ```
 # __init__.py
@@ -201,4 +201,4 @@ To run the PoC, we upload the PoC source code into the VM, compile the source co
         return
 ```
 
-The final plugin can be found at [here](https://github.com/plummm/ExpBridge/tree/master/expbridge/plugins/bug_bisection)
+The final plugin can be found at [here](../tree/master/expbridge/plugins/bug_bisection)
