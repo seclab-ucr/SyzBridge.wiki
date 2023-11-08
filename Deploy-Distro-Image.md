@@ -1,4 +1,4 @@
-ExpBridge provides automated scripts for building Ubuntu, Debian, Fedora, and Suse images. These scripts should work for most versions, but sometimes they might encounter several corner issues (e.g., source 404). We have documented most of these corner issues in case you come across them.
+SyzBridge provides automated scripts for building Ubuntu, Debian, Fedora, and Suse images. These scripts should work for most versions, but sometimes they might encounter several corner issues (e.g., source 404). We have documented most of these corner issues in case you come across them.
 
 If anything goes wrong, please refer to the automation scripts for more details.
 
@@ -30,11 +30,11 @@ qemu-system-x86_64 -m 8G -smp 4 \
     -drive file=./ubuntu-22.04.img
 ```
 
-**Login in and setup your SSH key for both root and normal user**. These keys will be used by ExpBridge latter.
+**Login in and setup your SSH key for both root and normal user**. These keys will be used by SyzBridge latter.
 
 3. **Prepare testing kernel**
 
-The stock kernel is not ideal for bug hunting. `KASAN` and most other debug features are disabled. Thus, we need to prepare a special kernel for bug hunting purposes. Luckily, ExpBridge provides unsupervised scripts to build the kernels automatically.
+The stock kernel is not ideal for bug hunting. `KASAN` and most other debug features are disabled. Thus, we need to prepare a special kernel for bug hunting purposes. Luckily, SyzBridge provides unsupervised scripts to build the kernels automatically.
 
 All you need to do is providing a *git commit*, which can be found at Ubuntu git repo: `https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/{code_name}`
 
@@ -49,13 +49,13 @@ cd kernel-test-22.04
 qemu-img create -f qcow2 -b ../ubuntu-22.04.img ./ubuntu-snapshot.img
 ```
 
-Then, go back to ExpBridge directory, build the image by the following commands
+Then, go back to SyzBridge directory, build the image by the following commands
 ```
-python3 expbridge image \
+python3 syzbridge image \
     --distro ubuntu \
     --image vendors/ubuntu/kernel-test-for-ndss/ubuntu-snapshot.img \
     --build-dir /vendors/ubuntu/kernel-test-for-ndss/ \
-    --ssh-port 3777 --ssh-key ~/.ssh/expbridge --ssh-user root \
+    --ssh-port 3777 --ssh-key ~/.ssh/syzbridge --ssh-user root \
     --enable-kasan --enable-fault-injection --enable-debug-feature \
     --cpu 32 --mem 16G \
     --get 4ea144ffa6fea2fadcea50b53f41f041a38b1e1a
@@ -82,11 +82,11 @@ This [snapshot](https://snapshot.debian.org/package/linux/) archived all past de
 For example, `http://snapshot.debian.org/archive/debian/20190620T031045Z/pool/main/l/linux/linux_4.19.37-5.dsc` links to Linux kernel 4.19.37, if you want to compile such kernel, use the following command
 
 ```
-python3 expbridge image --distro debian \
+python3 syzbridge image --distro debian \
     --build-dir /vendor/debian/kernel-buster-10.0_Jul_6_2019 \
     --image /vendor/debian/kernel-buster-10.0_Jul_6_2019/debian-snapshot.img \
     --enable-kasan --enable-fault-injection --enable-debug-feature \
-    --ssh-port 3777 --ssh-user root --ssh-key ~/.ssh/expbridge \
+    --ssh-port 3777 --ssh-user root --ssh-key ~/.ssh/syzbridge \
     --get http://snapshot.debian.org/archive/debian/20190620T031045Z/pool/main/l/linux/linux_4.19.37-5.dsc \
     --mem 16G --cpu 32
 ```
@@ -117,10 +117,10 @@ git log --oneline | grep "Linux v4\.11"
 
 Once you have the commit, pass it to the script
 ```
-python3 expbridge image --distro fedora \
+python3 syzbridge image --distro fedora \
     --build-dir /vendor/fedora/kernel-30-May_7_2019 \
     --image /vendor/fedora/kernel-30-May_7_2019/fedora-snapshot.img \
-    --ssh-port 3777 --ssh-key ~/.ssh/expbridge --ssh-user root \
+    --ssh-port 3777 --ssh-key ~/.ssh/syzbridge --ssh-user root \
     --enable-debug-feature --enable-kasan --enable-fault-injection \
     --cpu 40 --mem 32G --get a0e7ac16902bd76bf39b44561af559aed2b475ed
 ```

@@ -1,6 +1,6 @@
 # Architecture
 
-![](https://github.com/plummm/ExpBridge/blob/master/tutorial/arch.png?raw=true)
+![](https://github.com/plummm/SyzBridge/blob/master/tutorial/arch.png?raw=true)
 
 # Workzone Structure
 

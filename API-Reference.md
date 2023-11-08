@@ -104,9 +104,9 @@
 - #### `effective_cycle_end`
     `effective_cycle_end` is the date that the vendor kernel ends the support
 - #### `include`
-    `include` is a list of keywords, and ExpBridge only captures the crash that contains one of those keywords
+    `include` is a list of keywords, and SyzBridge only captures the crash that contains one of those keywords
 - #### `exclude`
-    `exclude` is a list of  keywords, and ExpBridge discards the crash that contains one of those keywords
+    `exclude` is a list of  keywords, and SyzBridge discards the crash that contains one of those keywords
 
 ## Reproducer
 
@@ -131,10 +131,10 @@
     `save_crash_log()` save the content of `log_msg` to `{self.path_case}/crash_log-{name}`
 
 - #### `need_repro(self)`
-    `need_repro()` checks whether a case need to reproduce on the testing distro. A case will not reproduce when ExpBridge decides this bug doesn't affect the testing distro or the patch already exist in the testing distro kernel.
+    `need_repro()` checks whether a case need to reproduce on the testing distro. A case will not reproduce when SyzBridge decides this bug doesn't affect the testing distro or the patch already exist in the testing distro kernel.
 
 - #### `reproduce(self, func, func_args, work_dir, timeout, vm_tag="reproducer", root=True, attempt=3, **kwargs)`
-    `reproduce()` is the main function for bug reproducing. It invokes `launch_qemu()` to boot up the kernel and wait for the callback function `func` to execute. `func_args` pass the arguments to `func`. `work_dir` specifies the folder that store the QEMU log and launch script. `timeout` indicates the maximum time for running the QEMU. `vm_tag` is used as a identifier for QEMU log. PoC will run as root user if `root` is `True`.  `attempt` indicates how many times that ExpBridge tries to reproduce the bug if it fails. `**kwargs` contains arguments for `VM` class, they can be specified as well.
+    `reproduce()` is the main function for bug reproducing. It invokes `launch_qemu()` to boot up the kernel and wait for the callback function `func` to execute. `func_args` pass the arguments to `func`. `work_dir` specifies the folder that store the QEMU log and launch script. `timeout` indicates the maximum time for running the QEMU. `vm_tag` is used as a identifier for QEMU log. PoC will run as root user if `root` is `True`.  `attempt` indicates how many times that SyzBridge tries to reproduce the bug if it fails. `**kwargs` contains arguments for `VM` class, they can be specified as well.
 
 - #### `launch_qemu(self, c_hash=0, log_suffix="", log_name=None, timeout=None, enable_gdb=False, enable_qemu_mon=False, gdb_port=None, mon_port=None, ssh_port=None, **kwargs)`
     `launch_qemu()` returns a VM class. `c_hash` represents that hash value of the bug, it usually comes with the bug from syzbot. `log_suffix` append to the log file for better identification. `log_name` specifies the name of the log file. `timeout` indicates the maximum time for running the QEMU. `enable_gdb` controls whether open the gdb port. `enable_qemu_mon` controls whether open the QEMU monitor port. `gdb_port` or `mon_port` will be ignored they are not enabled. `ssh_port` specifies the ssh port, it will be automatically set an unused port if it's not specified. `**kwargs` contains arguments for `VM` class, they can be specified as well.
@@ -148,7 +148,7 @@
  ### `class VM()`
 
  - #### `__init__(self, linux :str, kernel :Vendor(), port, image, hash_tag, key, vmlinux=None, tag='', arch='amd64', work_path='/tmp/', mem="4G", cpu="2", gdb_port=-1, mon_port=-1, timeout=None, debug=False, logger=None, log_name='vm.log', log_suffix="", snapshot=True)`
-    `linux` is the path to the upstream Linux directory. (Only for upstream) `kernel` is the `Vendor()` class initiated from ExpBridge config. `port` indicates the ssh port. `image` is the path of the kernel image. `hash_tag` indicates the case hahs from syzbot. `key` is the path of the ssh key. `vmlinux` is the path of vmlinux (Only for upstream). `tag` is used for better identification. `arch` indicates the architecture of the kernel. `work_path` stores logs and launch scripts of QEMU. `mem` indicates the how many memory is used by the VM. `cpu` indicates how many cpu cores are used by the VM. `gdb_port` indicates the gdb port. `mon_port` indicates the QEMU monitor port. `timeout` is maximum running time of the QEMU. `debug` enables the debug mode. `logger` specifies the logger instance. `log_name` indicates the name of the log file. `log_suffix` add additional suffix to the log file name. `snapshot` indicates whether using snapshot for booting the image.
+    `linux` is the path to the upstream Linux directory. (Only for upstream) `kernel` is the `Vendor()` class initiated from SyzBridge config. `port` indicates the ssh port. `image` is the path of the kernel image. `hash_tag` indicates the case hahs from syzbot. `key` is the path of the ssh key. `vmlinux` is the path of vmlinux (Only for upstream). `tag` is used for better identification. `arch` indicates the architecture of the kernel. `work_path` stores logs and launch scripts of QEMU. `mem` indicates the how many memory is used by the VM. `cpu` indicates how many cpu cores are used by the VM. `gdb_port` indicates the gdb port. `mon_port` indicates the QEMU monitor port. `timeout` is maximum running time of the QEMU. `debug` enables the debug mode. `logger` specifies the logger instance. `log_name` indicates the name of the log file. `log_suffix` add additional suffix to the log file name. `snapshot` indicates whether using snapshot for booting the image.
 
 - ### `reset(self)`
     `reset()` resets QEMU instance by empty multiple `VM()` flag, including `qemu_ready`, `kill_qemu`, `trigger_crash`, and *etc*.

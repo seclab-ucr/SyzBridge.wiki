@@ -17,12 +17,12 @@
 ## [Plugins](Plugins)
  [Workflow](Plugins#workflow)
 
- [Write your own plugin](https://github.com/plummm/ExpBridge/wiki/Plugins#write-your-own-plugin)
+ [Write your own plugin](https://github.com/plummm/SyzBridge/wiki/Plugins#write-your-own-plugin)
 
-## [Run ExpBridge](Run-ExpBridge)
- [Quick Start](Run-ExpBridge#quick-start)
+## [Run SyzBridge](Run-SyzBridge)
+ [Quick Start](Run-SyzBridge#quick-start)
  
- [ExpBridge Commands](Run-ExpBridge#expbridge-commands)
+ [SyzBridge Commands](Run-SyzBridge#syzbridge-commands)
 
 ## [Inspect Results](Inspect-Results)
 
