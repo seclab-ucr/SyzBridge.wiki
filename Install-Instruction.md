@@ -8,7 +8,7 @@
 ```bash
 sudo apt-get update
 sudo apt-get -y install git python3 python3-pip python3-venv sudo
-git clone --recurse-submodules https://github.com/plummm/SyzBridge.git
+git clone --recurse-submodules https://github.com/seclab-ucr/SyzBridge.git
 cd SyzBridge/
 python3 -m venv venv
 . venv/bin/activate
