@@ -1,4 +1,4 @@
-SyzBridge provides automated scripts for building Ubuntu, Debian, Fedora, and Suse images. These scripts should work for most versions, but sometimes they might encounter several corner issues (e.g., source 404). We have documented most of these corner issues in case you come across them.
+SyzBridge provides automated scripts for building Ubuntu, Debian, Fedora, and Suse images. These scripts should work for most versions, but sometimes they might encounter several corner issues (e.g., source 404). We have documented most of these corner issues in case you encountered any.
 
 If anything goes wrong, please refer to the automation scripts for more details.
 
@@ -6,7 +6,7 @@ If anything goes wrong, please refer to the automation scripts for more details.
 
 1. **Download the appropriate Ubuntu ISO**
 
-To test the latest Ubuntu release, download the image at Ubuntu [official site](https://ubuntu.com/download/server). If you want to test old Ubuntu releases, you will find most old releases at [here](https://old-releases.ubuntu.com/releases/).
+To test the latest Ubuntu release, download the image at Ubuntu [official site](https://ubuntu.com/download/server). You will find historical releases [here](https://old-releases.ubuntu.com/releases/).
 
 > Using the server version instead of the desktop version for a better headless access experience.
 
@@ -30,7 +30,7 @@ qemu-system-x86_64 -m 8G -smp 4 \
     -drive file=./ubuntu-22.04.img
 ```
 
-**Login in and setup your SSH key for both root and normal user**. These keys will be used by SyzBridge latter.
+**Login in and setup your SSH key for both root and normal user**. These keys will be used by SyzBridge later.
 
 3. **Prepare testing kernel**
 
