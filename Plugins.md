@@ -1,10 +1,10 @@
 SyzBridge provides a comprehensive interface for reproducing upstream kernel bugs. It can easily integrate with existing bug assessment tools as standalone plugins of SyzBridge.
 
-In fact, all the current functionalities of SyzBridge (reproducing bugs on downstream, extracting kernel trace, automatically tuning the original PoCs, etc.) were implemented as one or more plugins. These plugins can share data with each other and collaborate with others. SyzBridge also provides rich APIs for common functionalities, such as launching VMs and detecting kernel crashes, among others.
+In fact, all the current functionalities of SyzBridge (reproducing bugs on downstream, extracting kernel trace, automatically tuning the original PoCs, etc.) were implemented as one or more plugins. These plugins can share data and collaborate with each other. SyzBridge also provides rich APIs for common functionalities, such as _launching VMs_ or _detecting kernel crashes_, among others.
 
-- **[RawBugReproduce](../tree/master/syzbridge/plugins/raw_bug_reproduce)**: `RawBugReproduce` runs upstream PoC on downstream, without any adaptation, and monitors kernel crashes if any appears.
+- **[RawBugReproduce](../tree/master/syzbridge/plugins/raw_bug_reproduce)**: `RawBugReproduce` runs upstream PoC on downstream, without any adaptation, and monitors kernel crashes if appear.
 
-- **[SyzFeatureMinimize](../tree/master/syzbridge/plugins/syz_feature_minimize)**: `SyzFeatureMinimize` minimizes the testcase features. Those features normally control how PoC works, for example, *repeat*, *sandbox*. Minimizing those features provides the maximum capability to accommodate different downstream distro environments. 
+- **[SyzFeatureMinimize](../tree/master/syzbridge/plugins/syz_feature_minimize)**: `SyzFeatureMinimize` minimizes the testcase features. Those features control how PoC works, for example, *repeat*, *sandbox*. Minimizing those features provides the maximum capability to accommodate different downstream distro environments. 
 
 - **[TraceAnalysis](../tree/master/syzbridge/plugins/trace_analysis)**: `TraceAnalysis` extracts PoC execution traces from upstream and downstream distro. Those traces are later fed to `ModulesAnalysis` for further analysis.
 
