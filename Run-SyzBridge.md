@@ -119,4 +119,4 @@ optional arguments:
   -h, --help            show this help message and exit
 ```
 
-Some commands like `bitcode`, `fuzz`, `poc` may not work as intented, avoid using them at this version.
+Commands `bitcode`, `fuzz`, `poc` may not work as intended, avoid using them in this version.
